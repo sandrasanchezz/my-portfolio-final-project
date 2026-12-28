@@ -1,0 +1,60 @@
+--- a/routes/web.php
++++ b/routes/web.php
+@@ -10,7 +10,6 @@
+ Route::middleware(['auth', 'can:owner'])->group(function () {
+     Route::get('/dashboard', [ProjectController::class, 'dashboard'])->name('dashboard');
+     Route::get('/projects', [ProjectController::class, 'index']);
+-    Route::post('/projects', [ProjectController::class, 'store']);
+     Route::put('/projects/{project}', [ProjectController::class, 'update']);
+     Route::delete('/projects/{project}', [ProjectController::class, 'destroy']);
+     Route::get('/inbox', [MessageController::class, 'index']);
+--- a/app/Http/Requests/ProjectRequest.php
++++ b/app/Http/Requests/ProjectRequest.php
+@@ -14,7 +14,6 @@
+     public function rules(): array
+     {
+         return [
+-            'title' => 'required|string|max:100',
+             'description' => 'required|string|max:700',
+             'category' => 'required|string|max:45',
+             'project_url' => 'nullable|url:http,https|max:2048',
+--- a/app/Http/Controllers/ProjectController.php
++++ b/app/Http/Controllers/ProjectController.php
+@@ -23,12 +23,6 @@
+         return Inertia::render('Projects', ['projects' => $this->projects()]);
+     }
+ 
+-    public function store(ProjectRequest $request)
+-    {
+-        Project::create($request->validated());
+-        return back();
+-    }
+-
+     public function update(ProjectRequest $request, Project $project)
+     {
+         $project->update($request->validated());
+--- a/resources/js/pages/Projects.vue
++++ b/resources/js/pages/Projects.vue
+@@ -47,7 +47,6 @@
+     if (editing.value) {
+         projectForm.put("/projects/" + editing.value, options);
+     } else {
+-        projectForm.post("/projects", options);
+     }
+ }
+ 
+@@ -78,14 +77,6 @@
+             <section class="min-w-0 rounded-2xl border bg-muted/40 p-5">
+                 <h2>{{ editing ? "Edit project" : "New project" }}</h2>
+                 <FormKit type="form" :actions="false" @submit="save">
+-                    <FormKit
+-                        type="text"
+-                        name="title"
+-                        label="Title"
+-                        v-model="projectForm.title"
+-                        maxlength="100"
+-                        :errors="projectForm.errors.title ? [projectForm.errors.title] : []"
+-                    />
+                     <FormKit
+                         type="text"
+                         name="category"

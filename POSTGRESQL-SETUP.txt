@@ -1,0 +1,6 @@
+1. Open VS Code in Portfolio. Run php --ini and open the Loaded Configuration File.
+2. Remove the leading semicolon from extension=pdo_pgsql and extension=pgsql. Save. Restart VS Code. Run php -m and verify pdo_pgsql appears.
+3. In pgAdmin connect to your PostgreSQL server. Create a database named portfolio_db if it does not exist. Use an existing PostgreSQL login that owns the database (or has permission to create tables in public).
+4. Open .env. Check DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME and DB_PASSWORD against your PostgreSQL login. Do not share this file publicly.
+5. Double-click Start-Windows.bat. It clears cached configuration, migrates tables, seeds original projects once and creates an owner if needed. Open http://127.0.0.1:8000.
+6. Existing SQLite data is not automatically transferred. The original SQLite file is retained as a backup. Existing PostgreSQL data is not reset.
